@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>國考複習網頁使用教學</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@900&display=swap">
+<style>
+/* Layout: one centered column — video on top, chapter list below that seeks the video */
+:root{
+  --bg:#f2f5f4; --paper:#ffffff; --ink:#18221f; --muted:#5a6863; --line:#d3dcd8; --accent:#1d5c4f; --accent-soft:#e1eeea;
+  --f-display:"Noto Serif TC","Songti TC",serif; --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#101614;--paper:#171f1c;--ink:#e3ebe8;--muted:#98a7a1;--line:#2a3531;--accent:#7cc7b4;--accent-soft:#1b2e29;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101614;--paper:#171f1c;--ink:#e3ebe8;--muted:#98a7a1;--line:#2a3531;--accent:#7cc7b4;--accent-soft:#1b2e29;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--f-display);font-weight:900;font-size:clamp(24px,4vw,34px);margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:14px;margin:0}
+video{width:100%;max-width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;display:block}
+.ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.ch button{font:inherit;text-align:left;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.ch button .t{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ch button[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.ch button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h2{font-size:13px;letter-spacing:.12em;color:var(--muted);margin:0}
+</style>
+<div class="wrap">
+  <header><a href="../" style="display:inline-block;margin-bottom:4px;font-size:13px;color:var(--muted);text-decoration:none">← 國考複習首頁</a><h1>國考複習網頁使用教學</h1><p class="sub">依序介紹次專科教科書、分科題庫、考前衝刺講義，全長約 5 分鐘，附中文字幕。</p><p class="sub">影片是用舊版網頁錄的：裡面說「登入後存在帳號」的地方，現在改成存在你的瀏覽器，換裝置請用題庫左上的「匯出紀錄」和「匯入紀錄」。</p></header>
+  <video id="v" src="tutorial.mp4" controls playsinline preload="metadata"></video>
+  <h2>章節</h2>
+  <div class="ch" id="ch"></div>
+</div>
+<script>
+const CH = [[0,'開場：三個網頁與建議用法'],[14.7,'① 次專科教科書'],[109.6,'② 分科題庫'],[151.3,'　自我測驗、標記與筆記'],[177.2,'　錯題本'],[194.1,'　模擬考'],[249.8,'③ 考前衝刺講義'],[300.9,'總結']];
+const v = document.getElementById('v'), box = document.getElementById('ch');
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+box.innerHTML = CH.map(([t, l], i) => `<button data-i="${i}" aria-current="false"><span class="t">${mmss(t)}</span><span>${l.trim()}</span></button>`).join('');
+box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; v.currentTime = CH[b.dataset.i][0]; v.play().catch(() => {}); });
+v.addEventListener('timeupdate', () => { let k = 0; CH.forEach(([t], i) => { if (v.currentTime >= t - 0.2) k = i; }); box.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', i === k)); });
+</script>
+
+</body></html>

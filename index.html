@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>二階國考複習網站</title>
+<meta name="description" content="醫師第二階段國考複習：31 本次專科教科書、3,200 題分科題庫、考前衝刺講義與使用教學。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column. Header, then four entry cards (the point of the page), then the usage guide with a small jump bar. */
+:root{
+  --bg:#f5f6f4; --paper:#ffffff; --ink:#1d2421; --muted:#5d6863; --line:#dde2df;
+  --accent:#0f6b5c; --accent-soft:#e0efeb; --mark:#fff1b8; --head:#e9f0ee;
+  --f-display:"Noto Serif TC","Songti TC",serif; --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#121614; --paper:#1a201d; --ink:#e4ebe7; --muted:#9aa6a0; --line:#2c3531;
+  --accent:#5cc2ad; --accent-soft:#1d3530; --mark:#4a3f12; --head:#21302b; color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75}
+.wrap{max-width:920px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:22px}
+header.top{border-bottom:2px solid var(--ink);padding-bottom:14px}
+h1{font-family:var(--f-display);font-weight:900;font-size:clamp(28px,5vw,40px);line-height:1.25;margin:0;letter-spacing:.02em;text-wrap:balance}
+.sub{color:var(--muted);font-size:14px;margin:6px 0 0;max-width:62ch}
+.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px}
+.entry{display:flex;flex-direction:column;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 20px;color:var(--ink);text-decoration:none}
+.entry:hover{border-color:var(--accent)}
+.entry:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.entry .step{font-family:var(--f-mono);font-size:12px;color:var(--accent);letter-spacing:.04em}
+.entry b{font-family:var(--f-display);font-weight:900;font-size:22px;line-height:1.35}
+.entry .what{font-size:14.5px}
+.entry .size{font-size:12.5px;color:var(--muted)}
+.jump{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.jump a{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:2px 12px;color:var(--ink);text-decoration:none}
+.guide{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 24px 24px}
+.guide h2{font-family:var(--f-display);font-weight:900;font-size:24px;line-height:1.35;margin:28px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+.guide h2:first-child{border-top:0;padding-top:0;margin-top:16px}
+.guide h3{font-size:17px;margin:22px 0 6px}
+.guide p{margin:8px 0;max-width:70ch}
+.guide ul,.guide ol{margin:8px 0;padding-left:1.4em;max-width:72ch}
+.guide li{margin:3px 0}
+.guide a{color:var(--accent)}
+.guide strong{font-weight:700;background:linear-gradient(transparent 62%,var(--mark) 62%)}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top;text-align:left}
+th{background:var(--head);font-weight:700;white-space:nowrap}
+footer{color:var(--muted);font-size:12.5px;line-height:1.7}
+@media (max-width:560px){.guide{padding:4px 16px 16px}th{white-space:normal}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>二階國考複習網站</h1>
+    <p class="sub">醫師第二階段醫學(三)～(六)，31 個次專科、111–115 年共 10 梯次 3,200 題考古題。免登入，手機和電腦都能用。</p>
+  </header>
+  <nav class="entries" aria-label="四個網頁">
+    <a class="entry" href="textbook/"><span class="step">第一輪・建立觀念</span><b>次專科教科書</b><span class="what">從病生理、檢查判讀到治療，一次讀一章。</span><span class="size">31 本・616 章・2,239 張圖</span></a>
+    <a class="entry" href="qbank/"><span class="step">練題・找弱點</span><b>分科題庫</b><span class="what">每題附詳解，有自我測驗、模擬考、錯題本和筆記。</span><span class="size">3,200 題・187 題附現行指引說明</span></a>
+    <a class="entry" href="notes/"><span class="step">考前兩週・衝刺</span><b>考前衝刺講義</b><span class="what">依出題頻率條列高頻考點，科末有閃卡。</span><span class="size">31 科・557 節・930 張閃卡</span></a>
+    <a class="entry" href="video/"><span class="step">第一次用先看</span><b>使用教學影片</b><span class="what">依序示範三個網頁怎麼用，附中文字幕。</span><span class="size">5 分 13 秒</span></a>
+  </nav>
+  <nav class="jump" aria-label="使用說明目錄"><a href="#overview">總覽與複習流程</a><a href="#textbook">教科書</a><a href="#qbank">題庫</a><a href="#notes">講義</a><a href="#faq">常見問題</a></nav>
+  <article class="guide">
+<h2 id="overview">總覽</h2>
+<p>三個網頁各管一段複習：教科書把觀念讀懂，題庫練題並累積錯題本，講義在考前快速衝刺。範圍都是醫師第二階段醫學(三)～(六)，依 31 個次專科分類；題目取自 111–115 年、每年兩梯次（共 10 梯次）的考畢試題。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>網頁</th>
+<th>規模</th>
+<th>用途</th>
+<th>一次讀多少</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="textbook/">次專科教科書</a></td>
+<td>31 本、616 章、約 13,477 頁，2,239 張圖</td>
+<td>第一輪建立觀念、學檢查判讀</td>
+<td>一次一章（約 20–30 頁）</td>
+</tr>
+<tr>
+<td><a href="qbank/">分科題庫</a></td>
+<td>3,200 題，每題附詳解與高頻重點；187 題附現行指引說明</td>
+<td>練題、找弱點、計時模擬</td>
+<td>一次一個次專科或一份考卷</td>
+</tr>
+<tr>
+<td><a href="notes/">考前衝刺講義</a></td>
+<td>31 個次專科、557 節，約 3,000 個名詞解釋、930 張閃卡</td>
+<td>考前複習高頻考點</td>
+<td>一次一個次專科</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>建議的複習流程</strong></p>
+<ol>
+<li>讀教科書的一章，章末用自我測驗卡片檢查自己。</li>
+<li>到題庫用「自我測驗」做同一個次專科的題目，每題標 ✕ △ ○ 把握程度。</li>
+<li>每隔幾天打開「錯題本」重做，會了就移出。</li>
+<li>考前兩週改讀講義的「考前速記」和高頻小節，並用「模擬考」做整份考卷，限時 2 小時。</li>
+</ol>
+<p><strong>三個網頁共通的操作</strong></p>
+<ul>
+<li>點<strong>題號按鈕</strong>（例如「112-1 (三)#15」）：在原地展開該題的題目、附圖、答案、詳解，再點一次收起。</li>
+<li>點<strong>底下有虛線的名詞</strong>：跳出一句話的解釋，點空白處或按 Esc 關閉。</li>
+<li><strong>粗體加黃色底線</strong>：該段最重要的關鍵字。</li>
+<li><strong>新舊指引／現行指引</strong>框：官方答案一律不改；如果現在的指引已經不同，另外用框說明現行建議與出處。</li>
+<li>網頁會自動記住你讀到哪一本、哪一科，下次打開回到原處。</li>
+<li>手機也能用：左側目錄會移到內容上方。</li>
+<li>詳解與講義由 AI 撰寫，重要觀念請搭配教科書與原始文獻核對。</li>
+</ul>
+<h2 id="textbook">一、次專科教科書</h2>
+<p>每個次專科一本書，從病生理、臨床表現、檢查與判讀到治療完整說明，是三個網頁中最詳細的一個。共 31 本、616 章，每本約 200–480 頁（頁數以每 700 字一頁估算）。</p>
+<h3>內容</h3>
+<ul>
+<li><strong>分組</strong>：醫學(三) 內科・家醫 11 本、醫學(四) 小兒・皮膚・神經・精神 4 本、醫學(五) 外科・骨科・泌尿 10 本、醫學(六) 麻醉・眼・耳鼻喉・婦產・復健 5 本，另有共同科目「醫學倫理法規」1 本。</li>
+<li><strong>章節結構</strong>：每本書分成幾篇，通常是「總論與身體診察」、「檢查與判讀」（檢查判讀專章，例如心電圖、心臟超音波、甲功判讀），再來是各類「疾病各論」。</li>
+<li><strong>圖片</strong>：2,239 張取自 Wikimedia Commons 開源授權的圖（心電圖、影像、皮膚病灶、病理等），圖內標示為英文或無文字，每張都註明檔名、作者與授權。</li>
+<li><strong>考古題</strong>：每節列出相關的 111–115 年考題，可在原地展開。</li>
+</ul>
+<h3>格式：一章裡會看到什麼</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>區塊</th>
+<th>樣子</th>
+<th>怎麼用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本書導讀</td>
+<td>書名下的綠色左線段落 + 各章卡片</td>
+<td>看這科近五年考了幾題、最常考什麼、建議閱讀順序；卡片標出篇別與頁數</td>
+</tr>
+<tr>
+<td>章首引言</td>
+<td>章名下的一段</td>
+<td>這章在講什麼、為什麼重要</td>
+</tr>
+<tr>
+<td>本章速覽</td>
+<td>淡綠框、條列</td>
+<td>整章最重要的幾句話，複習時先看這裡</td>
+</tr>
+<tr>
+<td>小節標籤</td>
+<td>一排小按鈕</td>
+<td>點了直接跳到那一節</td>
+</tr>
+<tr>
+<td>重點摘要</td>
+<td>每節開頭的綠色框</td>
+<td>這一節的結論</td>
+</tr>
+<tr>
+<td>內文</td>
+<td>一般段落、小標題</td>
+<td>教科書式的完整說明；粗體加黃底是關鍵字</td>
+</tr>
+<tr>
+<td>表格</td>
+<td>有標題的表</td>
+<td>鑑別診斷、分期、藥物比較、判讀標準</td>
+</tr>
+<tr>
+<td>步驟</td>
+<td>灰底的編號清單</td>
+<td>系統化判讀或處置的順序</td>
+</tr>
+<tr>
+<td>流程圖</td>
+<td>樹狀分支「條件 → 下一步」</td>
+<td>診斷與處置決策，一層一層往下判斷</td>
+</tr>
+<tr>
+<td>圖片</td>
+<td>圖 + 說明 + 出處</td>
+<td>點出處連結可看原圖與授權</td>
+</tr>
+<tr>
+<td>臨床案例</td>
+<td>灰藍框「臨床案例」</td>
+<td>先自己判讀，再按「看判讀」展開解答</td>
+</tr>
+<tr>
+<td>國考重點</td>
+<td>橘黃框</td>
+<td>這節最常考的點</td>
+</tr>
+<tr>
+<td>易錯點</td>
+<td>紅框</td>
+<td>常見陷阱、容易搞混的地方</td>
+</tr>
+<tr>
+<td>口訣</td>
+<td>紫框</td>
+<td>記憶法</td>
+</tr>
+<tr>
+<td>新舊指引</td>
+<td>藍框</td>
+<td>指引更新後的不同，考古題仍保留官方答案</td>
+</tr>
+<tr>
+<td>考古題題號</td>
+<td>每節底部的小按鈕</td>
+<td>點了展開題目、答案、詳解、高頻重點</td>
+</tr>
+<tr>
+<td>章末自我測驗</td>
+<td>一格一格的問題卡</td>
+<td>點卡片翻面看答案</td>
+</tr>
+<tr>
+<td>參考文獻</td>
+<td>章末清單</td>
+<td>本章引用的指引與 review</td>
+</tr>
+</tbody>
+</table></div>
+<h3>使用方式</h3>
+<ol>
+<li>左上角「選擇書本」下拉選單切換次專科，選單裡有每本的頁數。</li>
+<li>左側「目錄」點章名進入該章；「序」是本書導讀。</li>
+<li>在章內可用小節標籤跳轉，章末有「上一章／下一章」按鈕。</li>
+<li>網址會帶章節位置（例如 #b0-3 是第一本的第 3 章），可以存成書籤；重新打開會回到上次讀的章。</li>
+<li>圖片在捲到時才載入，網路慢時稍等一下就會出現。</li>
+</ol>
+<h2 id="qbank">二、分科題庫</h2>
+<p>111–115 年、每年兩梯次，醫學(三)～(六) 共 3,200 題，全部依次專科分類，每題附詳解。題目與官方（更正）答案取自考選部考畢試題，有圖的題目附原卷圖片。</p>
+<h3>每一題的格式</h3>
+<ul>
+<li><strong>題頭</strong>：梯次・科目・題號（例如「111 年第一次・醫學(三)・第 1 題」）、次專科標籤、主題（例如 Syncope）；指引已更新的題另有「新指引」標籤。</li>
+<li><strong>右上角按鈕</strong>：✕ 不會、△ 不確定、○ 有把握，以及「＋ 錯題本」。</li>
+<li><strong>題幹與四個選項</strong>：正確答案以綠框標示；更正題（例如「一律給分」或「答 A 或 B 皆給分」）會寫出更正內容。</li>
+<li><strong>詳解</strong>：為什麼這個答案對，另外三個選項為什麼錯。</li>
+<li><strong>高頻重點</strong>（黃底）：一句話的考點。</li>
+<li><strong>現行指引框</strong>（187 題）：官方答案不變，說明現在的指引怎麼寫，附出處連結。</li>
+<li><strong>我的筆記</strong>：詳解最下方。</li>
+</ul>
+<h3>四種模式</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>答案何時出現</th>
+<th>適合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>讀詳解</td>
+<td>直接顯示</td>
+<td>第一次看題、把考古題當教材讀</td>
+</tr>
+<tr>
+<td>自我測驗</td>
+<td>點選答案（或按「看答案與詳解」）後立即顯示對錯</td>
+<td>一題一題練習</td>
+</tr>
+<tr>
+<td>模擬考</td>
+<td>交卷後才公布</td>
+<td>計時、模擬正式考試</td>
+</tr>
+<tr>
+<td>錯題本</td>
+<td>直接顯示，可勾選「先遮住答案」</td>
+<td>反覆複習自己的弱點</td>
+</tr>
+</tbody>
+</table></div>
+<h3>篩選（左側）</h3>
+<ul>
+<li><strong>搜尋</strong>：輸入關鍵字（中英文皆可，例如 Brugada、MELD），搜尋題幹、選項、詳解、高頻重點，以及你自己的筆記。</li>
+<li><strong>考試梯次</strong>、<strong>科目</strong>：下拉選單。</li>
+<li><strong>次專科</strong>：點標籤，標籤上的數字是符合目前條件的題數。</li>
+<li><strong>只看與現行指引不同的題</strong>：只列出附現行指引說明的 187 題。</li>
+<li>條件可以組合；列表一次顯示 40 題，捲到底按「再顯示 40 題」。手機上篩選收在「篩選」按鈕裡。</li>
+</ul>
+<h3>把握程度標記 ✕ △ ○</h3>
+<ul>
+<li>✕ 不會：題目<strong>自動收進錯題本</strong>。</li>
+<li>△ 不確定：預設不收；在錯題本勾選「標 △ 的題目也收進錯題本」後一起收。</li>
+<li>○ 有把握：不收；模擬考成績會比對「標 ○ 卻答錯」的題。</li>
+<li>再點一次同一個符號可以取消標記。</li>
+</ul>
+<h3>錯題本（個人複習題庫）</h3>
+<p>錯題本就是你的複習題庫，下列題目會自動或手動收進來：</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>來源</th>
+<th>題卡上的標示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自我測驗或模擬考答錯</td>
+<td>「答錯 N 次・上次選 X」，之後答對會記「之後答對 N 次」</td>
+</tr>
+<tr>
+<td>標 ✕</td>
+<td>「標不會」</td>
+</tr>
+<tr>
+<td>標 △（開啟選項後）</td>
+<td>「標不確定」</td>
+</tr>
+<tr>
+<td>自己按「＋ 錯題本」</td>
+<td>「自選加入」</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>上方的來源標籤（全部／答錯／不會／不確定／自選）可以只看某一類。</li>
+<li><strong>先遮住答案，重做一次</strong>：把錯題當新題重做。</li>
+<li><strong>排序</strong>：最近加入的在前，或依考試與題號。</li>
+<li><strong>移出錯題本</strong>：已經會的題目按此移出；之後若又答錯、重新標 ✕ 或自己加入，會再回來。</li>
+<li><strong>用錯題本出模擬考</strong>：從錯題本隨機抽題計時重做。</li>
+<li>左側「錯題本」按鈕上的數字是目前的題數。</li>
+</ul>
+<h3>個人筆記</h3>
+<ul>
+<li>在詳解下方按「＋ 寫筆記」，每題最多 4,000 字，輸入後自動儲存；已有筆記按「編輯」修改。</li>
+<li>在錯題本裡筆記欄永遠展開，方便邊複習邊補充。</li>
+</ul>
+<h3>模擬考</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>出題方式</th>
+<th>題數</th>
+<th>預設時間</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>整份考卷</td>
+<td>一份 80 題（選梯次與科目）</td>
+<td>120 分鐘，和正式考試一樣</td>
+</tr>
+<tr>
+<td>隨機抽題</td>
+<td>自訂，最多 320 題；範圍是左側篩選後的題目</td>
+<td>每題 1.5 分鐘</td>
+</tr>
+<tr>
+<td>從錯題本出題</td>
+<td>自訂，從錯題本抽</td>
+<td>每題 1.5 分鐘</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>選好出題方式與時間（可勾「不限時，只記錄用時」），按「開始作答」。</li>
+<li>作答中：上方顯示剩餘時間、已作答題數，可「暫停」；每題可標 ✕ △ ○；鍵盤 A–D 作答、← → 換題；下方題號表顯示哪些題已作答與標記。作答中答案不顯示，篩選也先收起。</li>
+<li>交卷（或時間到自動交卷）後看到：答對題數與答對率、用時；「把握程度和對錯」對照表（紅色格是標 ○ 卻答錯，最值得回頭看）；各次專科答對率；逐題你的答案與詳解，可用標籤只看答錯、未作答、標 ○ 卻答錯等。</li>
+<li>答錯與標 ✕ 的題自動收進錯題本；標 △ 或未作答的題可以一鍵加入。</li>
+<li>「作答紀錄」保留每次的分數與用時，可「看結果」、「繼續作答」未完成的場次或刪除。</li>
+</ol>
+<h3>紀錄存在哪裡</h3>
+<ul>
+<li>作答紀錄、✕ △ ○ 標記、筆記、模擬考成績都存在<strong>你這台裝置的這個瀏覽器</strong>裡，不需要登入，別人看不到。左上「模式」下方會寫「存在這個瀏覽器」。</li>
+<li><strong>換手機或電腦</strong>：在原本的裝置按左上的「匯出紀錄」存成一個檔案，傳到新裝置後按「匯入紀錄」選那個檔案，兩邊的紀錄會合併。</li>
+<li><strong>建議每隔一陣子匯出一次當備份</strong>：清除瀏覽器資料、用無痕視窗，或 iPhone／iPad 的 Safari 太久沒開這個網站時，瀏覽器可能會把紀錄清掉。</li>
+<li>之前在 claude.ai 舊連結上累積的紀錄不會自動搬過來。</li>
+</ul>
+<h2 id="notes">三、考前衝刺講義</h2>
+<p>依 3,200 題考古題的出題頻率，把 31 個次專科的高頻考點用 First Aid 的方式條列，一行一個重點，是考前最後幾週用的。內容參考近年 review 與臨床指引，每科章末列出參考文獻。</p>
+<h3>一個次專科的格式（由上到下）</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>區塊</th>
+<th>樣子</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>總覽</td>
+<td>科名下的淡藍框</td>
+<td>近五年這科考了幾題、最常考的主題</td>
+</tr>
+<tr>
+<td>考前速記</td>
+<td>黑框編號清單</td>
+<td>考前一天只看這段的最高頻重點</td>
+</tr>
+<tr>
+<td>小節標籤</td>
+<td>一排圓角按鈕</td>
+<td>點了跳到該節</td>
+</tr>
+<tr>
+<td>小節</td>
+<td>白底卡片，標題旁「考古題 N 題」</td>
+<td>依出題頻率排列；內容是條列重點與表格</td>
+</tr>
+<tr>
+<td>口訣</td>
+<td>紫框</td>
+<td>記憶法</td>
+</tr>
+<tr>
+<td>易錯點</td>
+<td>紅框</td>
+<td>常見陷阱</td>
+</tr>
+<tr>
+<td>新指引</td>
+<td>綠框</td>
+<td>指引更新的地方</td>
+</tr>
+<tr>
+<td>考古題題號</td>
+<td>小節底部</td>
+<td>點了展開題目、答案、詳解、現行指引</td>
+</tr>
+<tr>
+<td>參考編號</td>
+<td>小節底部的 [1] [2]</td>
+<td>對應科末參考文獻</td>
+</tr>
+<tr>
+<td>自我測驗閃卡</td>
+<td>科末一格一格的卡片</td>
+<td>點一下翻面看答案，再點翻回問題</td>
+</tr>
+<tr>
+<td>參考文獻</td>
+<td>科末清單</td>
+<td>指引、review 的標題與連結</td>
+</tr>
+</tbody>
+</table></div>
+<h3>使用方式</h3>
+<ol>
+<li>左側依醫學(三)～(六) 與共同科目分組，每個次專科旁的數字是它在考古題中的題數（例如心臟血管 104、小兒科 338），可用來決定先讀哪科。</li>
+<li>點科名開始讀：先看總覽與考前速記，再依題數多寡讀各節。</li>
+<li>虛線名詞點了看一句話解釋，題號點了看考題，邊讀重點邊驗證。</li>
+<li>讀完一科用科末閃卡自我檢查，答不出來的回到教科書對應章節補強。</li>
+<li>網頁會記住上次讀的次專科。</li>
+</ol>
+<h2 id="faq">常見問題與注意事項</h2>
+<ul>
+<li><strong>考古題的答案跟現在指引不一樣，以哪個為準？</strong> 題庫一律保留官方（更正）答案；指引已更新的地方用「現行指引」或「新舊指引」框說明現在的建議與出處。臨床上以現行指引為準。</li>
+<li><strong>作答紀錄會不會被別人看到？</strong> 不會。紀錄只存在你自己的瀏覽器裡，不會上傳。</li>
+<li><strong>換了手機紀錄不見了？</strong> 紀錄不會自動同步。在舊裝置的題庫按「匯出紀錄」，到新裝置按「匯入紀錄」。</li>
+<li><strong>教科書圖片沒出現？</strong> 圖片按科打包，每科 4–10 MB，第一次打開一本書時需要幾秒載入。</li>
+<li><strong>模擬考作答到一半關掉網頁？</strong> 進行中的場次會保留，回到「模擬考」按「繼續作答」。</li>
+<li><strong>內容可以全信嗎？</strong> 詳解、教科書與講義由 AI 撰寫並經過多輪查證，仍可能有錯；重要觀念請對照原始教科書與指引，發現錯誤可以回報。</li>
+</ul>
+<p>搭配的<a href="video/">教學影片</a>全長 5 分 13 秒，附中文字幕。</p>
+  </article>
+  <footer>題目與官方（更正）答案取自考選部考畢試題；教科書圖片取自 Wikimedia Commons，各圖下方註明作者與授權。詳解、教科書與講義由 AI 撰寫，重要觀念請對照原始教科書與指引。</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>二階國考高頻講義</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: chapter index on the left (collapses above content on phones); dense First Aid-style reading column with callouts and tables */
+:root{
+  --bg:#f6f5f1; --paper:#ffffff; --ink:#1c1f24; --muted:#5f6670; --line:#dcdcd6;
+  --accent:#1f4e8c; --accent-soft:#e4ecf7; --head:#e9eef5;
+  --mn:#6b3fa0; --mn-soft:#f1eaf9; --pit:#b3261e; --pit-soft:#fbe9e7; --up:#0f6b5c; --up-soft:#e0f0eb;
+  --mark:#fff1b8; --mark-ink:#4d3d00;
+  --f-display:"Noto Serif TC","Songti TC",serif; --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#13161b; --paper:#1a1e24; --ink:#e6e9ee; --muted:#9aa3ad; --line:#2d333b;
+  --accent:#8fb4ea; --accent-soft:#1f2b3d; --head:#222a35;
+  --mn:#c7a6f0; --mn-soft:#2a2238; --pit:#ff8a80; --pit-soft:#3a1f1d; --up:#6fd0b8; --up-soft:#18302a;
+  --mark:#4a3f12; --mark-ink:#ffe58a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#13161b; --paper:#1a1e24; --ink:#e6e9ee; --muted:#9aa3ad; --line:#2d333b;
+  --accent:#8fb4ea; --accent-soft:#1f2b3d; --head:#222a35;
+  --mn:#c7a6f0; --mn-soft:#2a2238; --pit:#ff8a80; --pit-soft:#3a1f1d; --up:#6fd0b8; --up-soft:#18302a;
+  --mark:#4a3f12; --mark-ink:#ffe58a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65}
+.wrap{max-width:1240px;margin:0 auto;padding-block:24px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px}
+header.top{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;border-bottom:3px double var(--ink);padding-bottom:12px}
+h1{font-family:var(--f-display);font-weight:900;font-size:clamp(26px,4vw,36px);margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:13px;max-width:70ch}
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);align-self:start;max-height:calc(100vh - 24px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+nav h3{font-size:11px;letter-spacing:.14em;color:var(--muted);margin:0 0 4px;font-weight:700}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav button{width:100%;text-align:left;font:inherit;font-size:14px;background:none;border:0;color:var(--ink);padding:4px 8px;border-radius:6px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+nav button .n{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+nav button[aria-current="true"]{background:var(--accent);color:var(--paper)}
+nav button[aria-current="true"] .n{color:var(--paper)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{min-width:0;display:flex;flex-direction:column;gap:22px}
+.chap h2{font-family:var(--f-display);font-size:28px;margin:0 0 6px}
+.overview{background:var(--accent-soft);border-radius:8px;padding:10px 14px;margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{font-size:13px;color:var(--accent);text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:2px 10px}
+.sec{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.sec h3{margin:0;font-size:19px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+.freq{font-family:var(--f-mono);font-size:12px;font-weight:500;color:var(--muted)}
+.freq b{color:var(--pit)}
+ul.b{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:2px}
+ul.b li::marker{color:var(--accent)}
+strong{font-weight:700;background:linear-gradient(transparent 62%,var(--mark) 62%);color:inherit}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+caption{text-align:left;font-weight:700;font-size:13px;color:var(--muted);padding-bottom:4px}
+th,td{border:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left}
+th{background:var(--head);font-weight:700}
+.call{border-left:4px solid;border-radius:0 6px 6px 0;padding:6px 12px;font-size:14px}
+.call::before{display:block;font-size:11px;font-weight:700;letter-spacing:.12em}
+.call.mnemonic{border-color:var(--mn);background:var(--mn-soft)} .call.mnemonic::before{content:"口訣";color:var(--mn)}
+.call.pitfall{border-color:var(--pit);background:var(--pit-soft)} .call.pitfall::before{content:"易錯點";color:var(--pit)}
+.call.update{border-color:var(--up);background:var(--up-soft)} .call.update::before{content:"新指引";color:var(--up)}
+p.t{margin:0}
+.foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.qchip{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;padding:1px 6px;cursor:pointer}
+.qchip[aria-expanded="true"]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.refn{font-family:var(--f-mono);color:var(--accent)}
+.qupd{margin-top:8px;border-left:3px solid var(--up);background:var(--up-soft);padding:6px 10px;border-radius:6px;font-size:13.5px}.qupd b{display:block;font-size:11px;letter-spacing:.12em;color:var(--up)}
+.qpop{border:1px solid var(--accent);border-radius:8px;padding:12px 14px;background:var(--bg);display:flex;flex-direction:column;gap:8px;font-size:14px}
+.qstem,.qpop li{white-space:pre-line}
+.qpop .src{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.qpop ol{margin:0;padding-left:1.4em}
+.qpop li.ok{color:var(--up);font-weight:700}
+.qpop img{max-height:240px;border-radius:6px;border:1px solid var(--line)}
+.qpop .pearl{background:var(--mark);color:var(--mark-ink);border-radius:6px;padding:6px 10px}
+.refs ol{margin:0;padding-left:1.6em;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.refs a{color:var(--accent);word-break:break-all}
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;border-bottom:1.5px dotted var(--accent);cursor:help}
+.term:hover{color:var(--accent)}
+#pop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--ink);color:var(--bg);font-size:13px;line-height:1.55;border-radius:8px;padding:8px 12px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#pop b{display:block;font-size:12px;opacity:.75;margin-bottom:2px}
+.rapid{background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:14px 18px}
+.rapid h3,.cards h3{margin:0 0 8px;font-size:17px}
+.rapid ol{margin:0;padding-left:1.5em;display:flex;flex-direction:column;gap:3px}
+.cards{display:flex;flex-direction:column;gap:10px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.card{font:inherit;text-align:left;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;min-height:84px;display:flex;flex-direction:column;gap:6px}
+.card .lab{font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:700}
+.card[aria-pressed="true"]{border-color:var(--up);background:var(--up-soft)}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none}nav ul{flex-direction:row;flex-wrap:wrap}nav button{width:auto;border:1px solid var(--line);background:var(--paper)}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <a href="../" style="display:inline-block;margin-bottom:4px;font-size:13px;color:var(--muted);text-decoration:none">← 國考複習首頁</a>
+      <h1>二階國考高頻講義</h1>
+      <div class="sub">依 111–115 年醫師第二階段 3,200 題考古題的出題頻率整理，參考近年 review 與臨床指引，用 First Aid 的方式條列重點。點題號可以直接展開考古題與詳解。內容由 AI 整理，請搭配教科書與原始文獻核對。</div>
+    </div>
+  </header>
+  <nav id="nav" aria-label="次專科"></nav>
+  <div id="pop" role="tooltip" hidden></div>
+  <main id="main"><div class="empty">講義載入中…</div></main>
+</div>
+
+<script>
+const GROUPS = [
+  ['醫學(三) 內科・家醫', ['心臟血管','胸腔重症','胃腸','肝膽','腎臟','內分泌新陳代謝','血液腫瘤','感染','風濕免疫過敏','急診與毒物','家庭醫學']],
+  ['醫學(四) 小兒・皮膚・神經・精神', ['小兒科','皮膚科','神經科','精神科']],
+  ['醫學(五) 外科・骨科・泌尿', ['一般外科','外傷與急症外科','大腸直腸外科','心臟血管外科','胸腔外科','神經外科','整形外科','小兒外科','骨科','泌尿科']],
+  ['醫學(六) 麻醉・眼・耳鼻喉・婦產・復健', ['麻醉科','眼科','耳鼻喉科','婦產科','復健科']],
+  ['共同', ['醫學倫理法規']],
+];
+let NOTES = {}, QS = {}, PACKS = {}, cur = '';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const EXAM = c => `${c.slice(0,3)}-${c.slice(3) === '020' ? '1' : '2'}`;
+const short = q => { const [e, p, n] = q.split('-'); return `${EXAM(e)} ${p.replace('醫學','')}#${n}`; };
+
+function renderNav() {
+  $('nav').innerHTML = GROUPS.map(([g, subs]) => {
+    const items = subs.filter(s => NOTES[s]).map(s => `<li><button data-sub="${esc(s)}" aria-current="${s === cur}">${esc(s)}<span class="n">${(NOTES[s].sections || []).reduce((a, x) => a + (x.qids || []).length, 0)}</span></button></li>`).join('');
+    return items ? `<div><h3>${esc(g)}</h3><ul>${items}</ul></div>` : '';
+  }).join('');
+}
+function block(b) {
+  if (b.type === 'bullets') return `<ul class="b">${(b.items || []).map(i => `<li>${fmt(i)}</li>`).join('')}</ul>`;
+  if (b.type === 'table') return `<div class="tbl"><table>${b.caption ? `<caption>${fmt(b.caption)}</caption>` : ''}<thead><tr>${(b.head || []).map(h => `<th>${fmt(h)}</th>`).join('')}</tr></thead><tbody>${(b.rows || []).map(r => `<tr>${r.map(c => `<td>${fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if (['mnemonic', 'pitfall', 'update'].includes(b.type)) return `<div class="call ${b.type}">${fmt(b.text)}</div>`;
+  return `<p class="t">${fmt(b.text)}</p>`;
+}
+function renderSub(s) {
+  cur = s; renderNav();
+  const n = NOTES[s];
+  const secs = n.sections || [];
+  $('main').innerHTML = `<section class="chap"><h2>${esc(s)}</h2><p class="overview">${fmt(n.overview)}</p></section>
+    ${(n.rapid || []).length ? `<section class="rapid"><h3>考前速記</h3><ol>${n.rapid.map(r => `<li>${fmt(r)}</li>`).join('')}</ol></section>` : ''}
+    <div class="toc">${secs.map((x, i) => `<a href="#s${i}">${esc(x.title)}</a>`).join('')}</div>
+    ${secs.map((x, i) => `<section class="sec" id="s${i}">
+      <h3>${esc(x.title)}<span class="freq">考古題 <b>${x.count ?? (x.qids || []).length}</b> 題</span></h3>
+      ${(x.blocks || []).map(block).join('')}
+      <div class="foot">${(x.qids || []).length ? '考古題：' : ''}${(x.qids || []).map(q => `<button class="qchip" data-q="${esc(q)}" aria-expanded="false">${esc(short(q))}</button>`).join('')}
+        ${(x.refs || []).length ? `<span>參考：${x.refs.map(r => `<span class="refn">[${r + 1}]</span>`).join(' ')}</span>` : ''}</div>
+      <div class="qslot"></div>
+    </section>`).join('')}
+    ${(n.cards || []).length ? `<section class="cards"><h3>自我測驗閃卡<span class="freq">　點卡片翻面</span></h3><div class="cardgrid">${n.cards.map(c => `<button class="card" aria-pressed="false" data-a="${esc(c.a)}" data-q="${esc(c.q)}"><span class="lab">問題</span><span class="txt">${esc(c.q)}</span></button>`).join('')}</div></section>` : ''}
+    <section class="sec refs"><h3>參考文獻</h3><ol>${(n.refs || []).map(r => `<li>${esc(r.title)}。${esc(r.source)}${r.url ? `。<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a>` : ''}</li>`).join('')}</ol></section>`;
+  linkTerms(n.glossary || {});
+  try { localStorage.setItem('notes-sub', s); } catch (e) {}
+  window.scrollTo(0, 0);
+}
+async function showQ(btn) {
+  const sec = btn.closest('.sec'), slot = sec.querySelector('.qslot'), id = btn.dataset.q;
+  const open = btn.getAttribute('aria-expanded') === 'true';
+  sec.querySelectorAll('.qchip').forEach(b => b.setAttribute('aria-expanded', 'false'));
+  if (open) { slot.innerHTML = ''; return; }
+  btn.setAttribute('aria-expanded', 'true');
+  const d = QS[id];
+  if (!d) { slot.innerHTML = '<div class="qpop">找不到這題。</div>'; return; }
+  const ok = d.ans === '#' ? (/一律給分|其餘均給分/.test(d.note) ? 'ABCD' : (d.note.match(/[ＡＢＣＤA-D]/g) || []).map(c => 'ABCD'['ＡＢＣＤ'.indexOf(c)] || c).join('')) : d.ans;
+  slot.innerHTML = `<div class="qpop"><div class="src">${esc(short(id))}・答案 ${esc(d.ans === '#' ? ok : d.ans)}${d.note ? `（${esc(d.note)}）` : ''}</div>
+    <div class="qstem">${esc(d.stem)}</div>
+    ${d.img.length ? `<div>${d.img.map(k => `<img data-exam="${d.exam}" data-k="${esc(k)}" alt="附圖">`).join(' ')}</div>` : ''}
+    <ol type="A">${Object.entries(d.opt).map(([k, v]) => `<li class="${ok.includes(k) ? 'ok' : ''}">${v ? esc(v) : '（見附圖）'}</li>`).join('')}</ol>
+    <div>${esc(d.exp)}</div>${d.pearl ? `<div class="pearl">${esc(d.pearl)}</div>` : ''}${d.upd ? `<div class="qupd"><b>現行指引（官方答案不變）</b>${esc(d.upd.text)}${d.upd.src ? `（${d.upd.url ? `<a href="${esc(d.upd.url)}" target="_blank" rel="noopener">${esc(d.upd.src)}</a>` : esc(d.upd.src)}）` : ''}</div>` : ''}</div>`;
+  const imgs = [...slot.querySelectorAll('img[data-k]')];
+  if (imgs.length) {
+    const e = d.exam;
+    PACKS[e] = PACKS[e] || fetch(`data/img_${e}.json`).then(r => r.json()).catch(() => ({}));
+    const pack = await PACKS[e];
+    imgs.forEach(i => { if (pack[i.dataset.k]) i.src = pack[i.dataset.k]; });
+  }
+}
+function linkTerms(g) {
+  const terms = Object.keys(g).filter(t => t.length > 1).sort((a, b) => b.length - a.length);
+  if (!terms.length) return;
+  const reEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(terms.map(t => /^[A-Za-z0-9]/.test(t) ? `(?<![A-Za-z0-9])${reEsc(t)}(?![A-Za-z0-9])` : reEsc(t)).join('|'), 'g');
+  document.querySelectorAll('#main .sec:not(.refs), #main .rapid').forEach(sec => {
+    const used = new Set();
+    const walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('button, .qslot, .freq') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      const text = node.nodeValue; let last = 0, m, frag = null; re.lastIndex = 0;
+      while ((m = re.exec(text))) {
+        if (used.has(m[0])) continue;
+        used.add(m[0]); frag = frag || document.createDocumentFragment();
+        frag.append(text.slice(last, m.index));
+        const b = document.createElement('button'); b.className = 'term'; b.dataset.t = m[0]; b.textContent = m[0]; frag.append(b);
+        last = m.index + m[0].length;
+      }
+      if (frag) { frag.append(text.slice(last)); node.replaceWith(frag); }
+    });
+  });
+}
+function showPop(btn) {
+  const pop = $('pop'), g = NOTES[cur].glossary || {};
+  pop.innerHTML = `<b>${esc(btn.dataset.t)}</b>${esc(g[btn.dataset.t])}`;
+  pop.hidden = false;
+  const r = btn.getBoundingClientRect(), w = pop.offsetWidth;
+  pop.style.left = Math.max(16, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - w - 16)) + 'px';
+  pop.style.top = (window.scrollY + r.bottom + 6) + 'px';
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('.term');
+  if (t) { showPop(t); return; }
+  if (!e.target.closest('#pop')) $('pop').hidden = true;
+  const c = e.target.closest('.card');
+  if (c) { const on = c.getAttribute('aria-pressed') !== 'true'; c.setAttribute('aria-pressed', on); c.querySelector('.lab').textContent = on ? '答案' : '問題'; c.querySelector('.txt').textContent = on ? c.dataset.a : c.dataset.q; }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('pop').hidden = true; });
+$('nav').addEventListener('click', e => { const b = e.target.closest('button[data-sub]'); if (b) renderSub(b.dataset.sub); });
+$('main').addEventListener('click', e => { const b = e.target.closest('.qchip'); if (b) showQ(b); });
+Promise.all([fetch('data/notes.json').then(r => r.json()), fetch('data/questions.json').then(r => r.json())]).then(([notes, qs]) => {
+  NOTES = notes; qs.forEach(q => QS[q.id] = q);
+  let start = ''; try { start = localStorage.getItem('notes-sub') || ''; } catch (e) {}
+  if (!NOTES[start]) start = GROUPS.flatMap(g => g[1]).find(s => NOTES[s]);
+  if (start) renderSub(start); else $('main').innerHTML = '<div class="empty">講義尚未載入。</div>';
+}).catch(() => { $('main').innerHTML = '<div class="empty">講義資料載入失敗，請重新整理頁面。</div>'; });
+</script>
+
+</body></html>

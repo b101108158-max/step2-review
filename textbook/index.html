@@ -1,0 +1,329 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>二階國考次專科教科書</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a library shelf + chapter contents in a sticky left column; the right column reads like a clinical textbook page (long text, tables, figures, cases) */
+:root{
+  --bg:#f3f5f4; --paper:#ffffff; --ink:#1a2421; --muted:#5b6964; --line:#d5ddda;
+  --accent:#1d5c4f; --accent-soft:#e2efeb; --head:#e9f0ee;
+  --mn:#6b3fa0; --mn-soft:#f1eaf9; --pit:#b3261e; --pit-soft:#fbe9e7; --up:#0b5f8a; --up-soft:#e2f0f8;
+  --ex:#8a5a00; --ex-soft:#fdf3dc; --case:#37474f; --case-soft:#eef2f4;
+  --mark:#fff0b0; --mark-ink:#4d3d00;
+  --f-display:"Noto Serif TC","Songti TC",serif; --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111715; --paper:#18201d; --ink:#e3ebe8; --muted:#97a6a0; --line:#2b3632;
+  --accent:#7cc7b4; --accent-soft:#1b2e29; --head:#21302b;
+  --mn:#c7a6f0; --mn-soft:#2a2238; --pit:#ff8a80; --pit-soft:#3a1f1d; --up:#7cc4ee; --up-soft:#16293a;
+  --ex:#f2c46b; --ex-soft:#33290f; --case:#b8c7cf; --case-soft:#1f282c;
+  --mark:#4a3f12; --mark-ink:#ffe58a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111715; --paper:#18201d; --ink:#e3ebe8; --muted:#97a6a0; --line:#2b3632;
+  --accent:#7cc7b4; --accent-soft:#1b2e29; --head:#21302b;
+  --mn:#c7a6f0; --mn-soft:#2a2238; --pit:#ff8a80; --pit-soft:#3a1f1d; --up:#7cc4ee; --up-soft:#16293a;
+  --ex:#f2c46b; --ex-soft:#33290f; --case:#b8c7cf; --case-soft:#1f282c;
+  --mark:#4a3f12; --mark-ink:#ffe58a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.8}
+.wrap{max-width:1280px;margin:0 auto;padding-block:20px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px}
+header.top{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+h1{font-family:var(--f-display);font-weight:900;font-size:clamp(24px,3.6vw,34px);margin:0;text-wrap:balance;letter-spacing:.02em}
+.sub{color:var(--muted);font-size:13px;max-width:72ch;line-height:1.6}
+.stat{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);align-self:start;max-height:calc(100vh - 24px);overflow:auto;display:flex;flex-direction:column;gap:14px;font-size:14px;line-height:1.5}
+nav h3{font-size:11px;letter-spacing:.14em;color:var(--muted);margin:0 0 4px;font-weight:700}
+nav select{width:100%;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+nav ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+nav .part{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.08em;margin:10px 0 2px;padding-left:8px}
+nav button{width:100%;text-align:left;font:inherit;background:none;border:0;color:var(--ink);padding:4px 8px;border-radius:6px;cursor:pointer;display:grid;grid-template-columns:2.2em 1fr;gap:4px}
+nav button .n{font-family:var(--f-mono);font-size:11px;color:var(--muted);padding-top:2px}
+nav button[aria-current="true"]{background:var(--accent);color:var(--paper)}
+nav button[aria-current="true"] .n{color:var(--paper)}
+nav button.pending{color:var(--muted)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{min-width:0;display:flex;flex-direction:column;gap:26px}
+.chead .eyebrow{font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.chead h2{font-family:var(--f-display);font-weight:900;font-size:clamp(26px,4vw,36px);line-height:1.3;margin:4px 0 10px;text-wrap:balance}
+.intro{font-size:16.5px;border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:0;color:var(--ink)}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{font-size:13px;color:var(--accent);text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:2px 10px;line-height:1.6}
+.sec{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px clamp(16px,3vw,32px);display:flex;flex-direction:column;gap:14px}
+.sec>h3{margin:0;font-family:var(--f-display);font-weight:600;font-size:22px;line-height:1.4;text-wrap:balance}
+.sec h4{margin:8px 0 0;font-size:17px;color:var(--accent)}
+p.t{margin:0;max-width:75ch}
+ul.b,ol.s{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:3px;max-width:80ch}
+ul.b li::marker{color:var(--accent)}
+.steps{border:1px solid var(--line);border-radius:6px;padding:10px 16px;background:var(--bg)}
+.steps b{display:block;font-size:13px;letter-spacing:.06em;color:var(--accent)}
+ol.s li::marker{font-family:var(--f-mono);font-weight:500;color:var(--accent)}
+strong{font-weight:700;background:linear-gradient(transparent 62%,var(--mark) 62%);color:inherit}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6}
+caption{text-align:left;font-weight:700;font-size:13.5px;color:var(--muted);padding-bottom:4px}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--head);font-weight:700}
+.call{border-left:4px solid;border-radius:0 6px 6px 0;padding:8px 14px;font-size:15px}
+.call::before{display:block;font-size:11px;font-weight:700;letter-spacing:.12em}
+.call ul{margin:0;padding-left:1.2em}
+.call.mnemonic{border-color:var(--mn);background:var(--mn-soft)} .call.mnemonic::before{content:"口訣";color:var(--mn)}
+.call.pitfall{border-color:var(--pit);background:var(--pit-soft)} .call.pitfall::before{content:"易錯點";color:var(--pit)}
+.call.update{border-color:var(--up);background:var(--up-soft)} .call.update::before{content:"新舊指引";color:var(--up)}
+.call.exam{border-color:var(--ex);background:var(--ex-soft)} .call.exam::before{content:"國考重點";color:var(--ex)}
+.summary{border:1px solid var(--accent);border-radius:8px;background:var(--accent-soft);padding:12px 18px;display:flex;flex-direction:column;gap:6px}
+.summary b.lab{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.summary ul{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:3px;max-width:85ch}
+.call.keypoint{border-color:var(--accent);background:var(--accent-soft);font-weight:500} .call.keypoint::before{content:"重點摘要";color:var(--accent)}
+.algo{border:1px solid var(--line);border-radius:6px;padding:10px 16px;background:var(--bg);overflow-x:auto}
+.algo>b{display:block;font-size:13px;letter-spacing:.06em;color:var(--accent);margin-bottom:6px}
+.algo ul{list-style:none;margin:0;padding-left:20px;border-left:2px solid var(--line)}
+.algo>ul{padding-left:0;border-left:0}
+.algo li{position:relative;margin:6px 0}
+.algo ul ul>li::before{content:"";position:absolute;left:-20px;top:14px;width:16px;border-top:2px solid var(--line)}
+.algo .nd{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:3px 10px;background:var(--paper);font-size:14.5px;line-height:1.55;max-width:60ch}
+.algo .lb{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);margin-right:6px}
+.case{border:1px solid var(--line);background:var(--case-soft);border-radius:6px;padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+.case .lab{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--case)}
+.case h5{margin:0;font-size:15.5px}
+.case details summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:14px}
+figure{margin:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+figure img{max-width:min(100%,640px);max-height:480px;border-radius:4px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--ink);max-width:75ch}
+figcaption .cr{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+figcaption .cr a{color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.qchip{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;padding:1px 6px;cursor:pointer}
+.qchip[aria-expanded="true"]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.qpop{border:1px solid var(--accent);border-radius:6px;padding:12px 14px;background:var(--bg);display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.65}
+.qpop .src{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.qpop ol{margin:0;padding-left:1.4em}
+.qpop li.ok{color:var(--accent);font-weight:700}
+.qpop img{max-height:240px;border-radius:6px;border:1px solid var(--line)}
+.qpop .pearl{background:var(--mark);color:var(--mark-ink);border-radius:6px;padding:6px 10px}
+.qupd{border-left:3px solid var(--up);background:var(--up-soft);padding:6px 10px;border-radius:6px;font-size:13.5px}.qupd b{display:block;font-size:11px;letter-spacing:.12em;color:var(--up)}
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;border-bottom:1.5px dotted var(--accent);cursor:help;line-height:inherit}
+.term:hover{color:var(--accent)}
+#pop{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--ink);color:var(--bg);font-size:13.5px;line-height:1.55;border-radius:6px;padding:8px 12px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#pop b{display:block;font-size:12px;opacity:.75;margin-bottom:2px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.card{font:inherit;font-size:14.5px;line-height:1.6;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:12px 14px;cursor:pointer;min-height:80px;display:flex;flex-direction:column;gap:6px}
+.card .lab{font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:700}
+.card[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.refs ol{margin:0;padding-left:1.6em;font-size:13.5px;display:flex;flex-direction:column;gap:4px;line-height:1.6}
+.refs a{color:var(--accent);word-break:break-all}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pager button{font:inherit;font-size:14px;background:var(--paper);color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer;max-width:48%;text-align:left}
+.cover{display:flex;flex-direction:column;gap:18px}
+.cover .pre{max-width:75ch}
+.chlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.chlist button{font:inherit;text-align:left;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;line-height:1.5}
+.chlist button .m{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.chlist button:disabled{cursor:default;opacity:.55}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+@media (max-width:880px){.wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none}#chnav{max-height:50vh;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:6px;background:var(--paper)}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <a href="../" style="display:inline-block;margin-bottom:4px;font-size:13px;color:var(--muted);text-decoration:none">← 國考複習首頁</a>
+      <h1>二階國考次專科教科書</h1>
+      <div class="sub">每個次專科一本書：常見疾病從病生理、臨床表現、檢查與判讀到治療完整說明，並有檢查判讀專章。點題號可展開 111–115 年考古題與詳解，點虛線名詞看一句話解釋。圖片取自 Wikimedia Commons 開源授權。內容由 AI 撰寫，請搭配教科書與原始文獻核對。</div>
+    </div>
+    <div class="stat" id="stat"></div>
+  </header>
+  <nav aria-label="目錄">
+    <div><h3>選擇書本</h3><select id="booksel" aria-label="選擇次專科"></select></div>
+    <div><h3>目錄</h3><div id="chnav"></div></div>
+  </nav>
+  <div id="pop" role="tooltip" hidden></div>
+  <main id="main"><div class="empty">書本載入中…</div></main>
+</div>
+
+<script>
+const GROUPS = [
+  ['醫學(三) 內科・家醫', ['心臟血管','胸腔重症','胃腸','肝膽','腎臟','內分泌新陳代謝','血液腫瘤','感染','風濕免疫過敏','急診與毒物','家庭醫學']],
+  ['醫學(四) 小兒・皮膚・神經・精神', ['小兒科','皮膚科','神經科','精神科']],
+  ['醫學(五) 外科・骨科・泌尿', ['一般外科','外傷與急症外科','大腸直腸外科','心臟血管外科','胸腔外科','神經外科','整形外科','小兒外科','骨科','泌尿科']],
+  ['醫學(六) 麻醉・眼・耳鼻喉・婦產・復健', ['麻醉科','眼科','耳鼻喉科','婦產科','復健科']],
+  ['共同', ['醫學倫理法規']],
+];
+const ORDER = GROUPS.flatMap(g => g[1]);
+const PAGE = 700;
+let IDX = {}, BOOKS = {}, QS = {}, PACKS = {}, cur = '', curCh = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const EXAM = c => `${c.slice(0,3)}-${c.slice(3) === '020' ? '1' : '2'}`;
+const short = q => { const [e, p, n] = q.split('-'); return `${EXAM(e)} ${p.replace('醫學','')}#${n}`; };
+const pages = n => Math.max(1, Math.round(n / PAGE));
+const store = (k, v) => { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); } catch (e) { v = null; } return v; };
+
+function renderSel() {
+  $('booksel').innerHTML = GROUPS.map(([g, subs]) => `<optgroup label="${esc(g)}">${subs.filter(s => IDX[s]).map(s => `<option value="${esc(s)}"${s === cur ? ' selected' : ''}>${esc(IDX[s].title || s)}（約 ${pages(IDX[s].chars)} 頁）</option>`).join('')}</optgroup>`).join('');
+}
+function renderChNav() {
+  const b = IDX[cur]; let part = '';
+  $('chnav').innerHTML = `<ol><li><button data-ch="" aria-current="${curCh === null}"><span class="n">序</span><span>本書導讀</span></button></li>${b.chapters.map((c, i) => {
+    const p = c.part && c.part !== part ? `<li class="part">${esc(part = c.part)}</li>` : '';
+    return `${p}<li><button data-ch="${i}" class="${c.chars ? '' : 'pending'}" aria-current="${curCh === i}"><span class="n">${i + 1}</span><span>${esc(c.title)}${c.chars ? '' : '（撰寫中）'}</span></button></li>`;
+  }).join('')}</ol>`;
+}
+function block(b) {
+  const t = b.type;
+  if (t === 'text') return `<p class="t">${fmt(b.text)}</p>`;
+  if (t === 'h') return `<h4>${fmt(b.text)}</h4>`;
+  if (t === 'bullets') return `<ul class="b">${(b.items || []).map(i => `<li>${fmt(i)}</li>`).join('')}</ul>`;
+  if (t === 'steps') return `<div class="steps">${b.title ? `<b>${fmt(b.title)}</b>` : ''}<ol class="s">${(b.items || []).map(i => `<li>${fmt(i)}</li>`).join('')}</ol></div>`;
+  if (t === 'table') return `<div class="tbl"><table>${b.caption ? `<caption>${fmt(b.caption)}</caption>` : ''}<thead><tr>${(b.head || []).map(h => `<th>${fmt(h)}</th>`).join('')}</tr></thead><tbody>${(b.rows || []).map(r => `<tr>${r.map(c => `<td>${fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if (t === 'exam') return `<div class="call exam"><ul>${(b.items || [b.text]).filter(Boolean).map(i => `<li>${fmt(i)}</li>`).join('')}</ul></div>`;
+  if (t === 'keypoint') return `<div class="call keypoint">${fmt(b.text)}</div>`;
+  if (t === 'algo') { const nd = n => `<li>${n.label ? `<span class="lb">${fmt(n.label)} →</span>` : ''}<span class="nd">${fmt(n.text || '')}</span>${(n.children || []).length ? `<ul>${n.children.map(nd).join('')}</ul>` : ''}</li>`; return b.tree ? `<div class="algo"><b>流程：${fmt(b.title || '')}</b><ul>${nd(b.tree)}</ul></div>` : ''; }
+  if (['mnemonic', 'pitfall', 'update'].includes(t)) return `<div class="call ${t}">${fmt(b.text)}</div>`;
+  if (t === 'case') return `<div class="case"><span class="lab">臨床案例</span>${b.title ? `<h5>${fmt(b.title)}</h5>` : ''}<p class="t">${fmt(b.text)}</p>${(b.items || []).length ? `<details><summary>看判讀</summary><ol class="s">${b.items.map(i => `<li>${fmt(i)}</li>`).join('')}</ol></details>` : ''}</div>`;
+  if (t === 'figure') {
+    if (!b.src) return '';
+    const c = b.credit || {};
+    const fs = b.src.startsWith('fig:') ? `data-fig="${esc(b.src.slice(4))}" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"` : `src="${esc(b.src)}"`;
+    return `<figure><img loading="lazy" ${fs} alt="${esc(b.caption || b.want || '')}"><figcaption>${fmt(b.caption)}<span class="cr">圖：${c.page ? `<a href="${esc(c.page)}" target="_blank" rel="noopener">${esc(c.file || 'Wikimedia Commons')}</a>` : esc(c.file || '')}${c.author ? `・${esc(c.author)}` : ''}${c.license ? `・${esc(c.license)}` : ''}・via Wikimedia Commons</span></figcaption></figure>`;
+  }
+  return b.text ? `<p class="t">${fmt(b.text)}</p>` : '';
+}
+const FIGS = {};
+function loadFigs(s) {
+  if (!FIGS[s]) FIGS[s] = fetch(`data/figs/${encodeURIComponent(s)}.json`).then(r => r.json()).catch(() => ({}));
+  return FIGS[s];
+}
+async function fillFigs(s) {
+  const imgs = [...document.querySelectorAll('main img[data-fig]')];
+  if (!imgs.length) return;
+  const pack = await loadFigs(s);
+  if (cur !== s) return;
+  imgs.forEach(im => { const d = pack[im.dataset.fig]; if (d) im.src = d; else im.closest('figure')?.remove(); });
+}
+async function loadBook(s) {
+  if (!BOOKS[s]) BOOKS[s] = fetch(`data/books/${encodeURIComponent(s)}.json`).then(r => r.json());
+  return BOOKS[s];
+}
+async function open(s, ch, anchor) {
+  cur = s; curCh = ch; renderSel(); renderChNav();
+  $('main').innerHTML = '<div class="empty">載入中…</div>';
+  let book;
+  try { book = await loadBook(s); } catch (e) { $('main').innerHTML = '<div class="empty">這本書載入失敗，請重新整理頁面。</div>'; return; }
+  if (cur !== s || curCh !== ch) return;
+  const bi = ORDER.indexOf(s);
+  if (ch === null) renderCover(book); else renderChapter(book, ch);
+  location.hash !== `#b${bi}-${ch ?? 0}` && history.replaceState(null, '', `#b${bi}-${ch === null ? 'p' : ch + 1}`);
+  store('book-pos', `${s}|${ch ?? ''}`);
+  if (anchor) document.getElementById(anchor)?.scrollIntoView(); else window.scrollTo(0, 0);
+}
+function renderCover(book) {
+  const b = IDX[cur];
+  $('main').innerHTML = `<section class="cover"><div class="chead"><div class="eyebrow">二階國考次專科教科書・約 ${pages(b.chars)} 頁</div><h2>${esc(book.title || cur)}</h2></div>
+    <p class="intro pre">${fmt(book.preface)}</p>
+    <div class="chlist">${book.chapters.map((c, i) => `<button data-ch="${i}" ${c.sections ? '' : 'disabled'}><span class="m">第 ${i + 1} 章・${esc(c.part || '')}${c.sections ? `・約 ${pages(b.chapters[i].chars)} 頁` : '・撰寫中'}</span><span>${esc(c.title)}</span></button>`).join('')}</div></section>`;
+}
+function renderChapter(book, i) {
+  const c = book.chapters[i];
+  if (!c.sections) { $('main').innerHTML = `<div class="empty">第 ${i + 1} 章「${esc(c.title)}」撰寫中，完成後會出現在這裡。</div>`; return; }
+  const prev = book.chapters[i - 1], next = book.chapters[i + 1];
+  $('main').innerHTML = `<section class="chead"><div class="eyebrow">${esc(book.title || cur)}・第 ${i + 1} 章${c.part ? '・' + esc(c.part) : ''}・約 ${pages(IDX[cur].chapters[i].chars)} 頁</div><h2>${esc(c.title)}</h2><p class="intro">${fmt(c.intro)}</p></section>
+    ${(c.summary || []).length ? `<div class="summary"><b class="lab">本章速覽</b><ul>${c.summary.map(x => `<li>${fmt(x)}</li>`).join('')}</ul></div>` : ''}
+    <div class="toc">${c.sections.map((x, j) => `<a href="#s${j}" data-go="s${j}">${esc(x.title)}</a>`).join('')}</div>
+    ${c.sections.map((x, j) => `<section class="sec" id="s${j}"><h3>${esc(x.title)}</h3>${(x.blocks || []).map(block).join('')}
+      ${(x.qids || []).length ? `<div class="foot">考古題：${x.qids.map(q => `<button class="qchip" data-q="${esc(q)}" aria-expanded="false">${esc(short(q))}</button>`).join('')}</div><div class="qslot"></div>` : ''}</section>`).join('')}
+    ${(c.review || []).length ? `<section class="sec"><h3>章末自我測驗<span class="stat">　點卡片看答案</span></h3><div class="cardgrid">${c.review.map(r => `<button class="card" aria-pressed="false" data-a="${esc(r.a)}" data-q="${esc(r.q)}"><span class="lab">問題</span><span class="txt">${esc(r.q)}</span></button>`).join('')}</div></section>` : ''}
+    ${(c.refs || []).length ? `<section class="sec refs"><h3>參考文獻</h3><ol>${c.refs.map(r => `<li>${esc(r.title)}。${esc(r.source)}${r.url ? `。<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a>` : ''}</li>`).join('')}</ol></section>` : ''}
+    <div class="pager">${prev ? `<button data-ch="${i - 1}">← 第 ${i} 章 ${esc(prev.title)}</button>` : '<span></span>'}${next ? `<button data-ch="${i + 1}">第 ${i + 2} 章 ${esc(next.title)} →</button>` : ''}</div>`;
+  linkTerms(c.glossary || {});
+  fillFigs(cur);
+}
+async function showQ(btn) {
+  const sec = btn.closest('.sec'), slot = sec.querySelector('.qslot'), id = btn.dataset.q;
+  const was = btn.getAttribute('aria-expanded') === 'true';
+  sec.querySelectorAll('.qchip').forEach(b => b.setAttribute('aria-expanded', 'false'));
+  if (was) { slot.innerHTML = ''; return; }
+  btn.setAttribute('aria-expanded', 'true');
+  const d = QS[id];
+  if (!d) { slot.innerHTML = '<div class="qpop">找不到這題。</div>'; return; }
+  const ok = d.ans === '#' ? (/一律給分|其餘均給分/.test(d.note) ? 'ABCD' : (d.note.match(/[ＡＢＣＤA-D]/g) || []).map(c => 'ABCD'['ＡＢＣＤ'.indexOf(c)] || c).join('')) : d.ans;
+  slot.innerHTML = `<div class="qpop"><div class="src">${esc(short(id))}・${esc(d.sub)}・答案 ${esc(d.ans === '#' ? ok : d.ans)}${d.note ? `（${esc(d.note)}）` : ''}</div>
+    <div>${esc(d.stem)}</div>
+    ${d.img.length ? `<div>${d.img.map(k => `<img data-exam="${d.exam}" data-k="${esc(k)}" alt="考題附圖">`).join(' ')}</div>` : ''}
+    <ol type="A">${Object.entries(d.opt).map(([k, v]) => `<li class="${ok.includes(k) ? 'ok' : ''}">${v ? esc(v) : '（見附圖）'}</li>`).join('')}</ol>
+    <div>${esc(d.exp)}</div>${d.pearl ? `<div class="pearl">${esc(d.pearl)}</div>` : ''}${d.upd ? `<div class="qupd"><b>現行指引（官方答案不變）</b>${esc(d.upd.text)}${d.upd.src ? `（${d.upd.url ? `<a href="${esc(d.upd.url)}" target="_blank" rel="noopener">${esc(d.upd.src)}</a>` : esc(d.upd.src)}）` : ''}</div>` : ''}</div>`;
+  const imgs = [...slot.querySelectorAll('img[data-k]')];
+  if (imgs.length) {
+    const e = d.exam;
+    PACKS[e] = PACKS[e] || fetch(`data/img_${e}.json`).then(r => r.json()).catch(() => ({}));
+    const pack = await PACKS[e];
+    imgs.forEach(im => { if (pack[im.dataset.k]) im.src = pack[im.dataset.k]; });
+  }
+}
+function linkTerms(g) {
+  const terms = Object.keys(g).filter(t => t.length > 1).sort((a, b) => b.length - a.length);
+  if (!terms.length) return;
+  const reEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(terms.map(t => /^[A-Za-z0-9]/.test(t) ? `(?<![A-Za-z0-9])${reEsc(t)}(?![A-Za-z0-9])` : reEsc(t)).join('|'), 'g');
+  document.querySelectorAll('#main .sec:not(.refs), #main .intro').forEach(sec => {
+    const used = new Set();
+    const walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('button, .qslot, h3, summary, figcaption .cr') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      const text = node.nodeValue; let last = 0, m, frag = null; re.lastIndex = 0;
+      while ((m = re.exec(text))) {
+        if (used.has(m[0])) continue;
+        used.add(m[0]); frag = frag || document.createDocumentFragment();
+        frag.append(text.slice(last, m.index));
+        const b = document.createElement('button'); b.className = 'term'; b.dataset.t = m[0]; b.textContent = m[0]; frag.append(b);
+        last = m.index + m[0].length;
+      }
+      if (frag) { frag.append(text.slice(last)); node.replaceWith(frag); }
+    });
+  });
+}
+function showPop(btn) {
+  const pop = $('pop'), book = BOOKS[cur];
+  book.then(bk => {
+    const g = (bk.chapters[curCh] || {}).glossary || {};
+    pop.innerHTML = `<b>${esc(btn.dataset.t)}</b>${esc(g[btn.dataset.t])}`;
+    pop.hidden = false;
+    const r = btn.getBoundingClientRect(), w = pop.offsetWidth;
+    pop.style.left = Math.max(16, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - w - 16)) + 'px';
+    pop.style.top = (window.scrollY + r.bottom + 6) + 'px';
+  });
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('.term');
+  if (t) { showPop(t); return; }
+  if (!e.target.closest('#pop')) $('pop').hidden = true;
+  const c = e.target.closest('.card');
+  if (c) { const on = c.getAttribute('aria-pressed') !== 'true'; c.setAttribute('aria-pressed', on); c.querySelector('.lab').textContent = on ? '答案' : '問題'; c.querySelector('.txt').textContent = on ? c.dataset.a : c.dataset.q; return; }
+  const ch = e.target.closest('button[data-ch]');
+  if (ch) { open(cur, ch.dataset.ch === '' ? null : +ch.dataset.ch); return; }
+  const q = e.target.closest('.qchip'); if (q) { showQ(q); return; }
+  const go = e.target.closest('a[data-go]'); if (go) { e.preventDefault(); document.getElementById(go.dataset.go)?.scrollIntoView(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('pop').hidden = true; });
+$('booksel').addEventListener('change', e => open(e.target.value, null));
+function fromHash() {
+  const m = location.hash.match(/^#b(\d+)-(p|\d+)$/);
+  if (!m || !IDX[ORDER[+m[1]]]) return null;
+  return [ORDER[+m[1]], m[2] === 'p' ? null : +m[2] - 1];
+}
+Promise.all([fetch('data/books_index.json').then(r => r.json()), fetch('data/questions.json').then(r => r.json())]).then(([idx, qs]) => {
+  IDX = idx; qs.forEach(q => QS[q.id] = q);
+  const subs = ORDER.filter(s => IDX[s]);
+  const tot = subs.reduce((a, s) => a + IDX[s].chars, 0);
+  $('stat').textContent = `${subs.length} 本・${subs.reduce((a, s) => a + IDX[s].chapters.filter(c => c.chars).length, 0)} 章・約 ${pages(tot).toLocaleString()} 頁`;
+  let start = fromHash();
+  if (!start) { const p = (store('book-pos') || '').split('|'); if (IDX[p[0]]) start = [p[0], p[1] === '' || p[1] === undefined ? null : +p[1]]; }
+  if (!start && subs.length) start = [subs[0], null];
+  if (start) open(start[0], start[1] !== null && !IDX[start[0]].chapters[start[1]] ? null : start[1]); else $('main').innerHTML = '<div class="empty">尚無書本。</div>';
+}).catch(() => { $('main').innerHTML = '<div class="empty">資料載入失敗，請重新整理頁面。</div>'; });
+window.addEventListener('hashchange', () => { const h = fromHash(); if (h && (h[0] !== cur || h[1] !== curCh)) open(h[0], h[1]); });
+</script>
+
+</body></html>
